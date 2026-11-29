@@ -1,0 +1,12 @@
+import { Search, Inbox, ChevronDown } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { money } from '../data/mock'
+export function Badge({children,tone='neutral'}:{children:ReactNode;tone?:string}) {return <span className={`badge badge-${tone}`}>{children}</span>}
+export function Status({value}:{value:string}) {const tone = ['Running','In use','Approved','Completed','Healthy','Operational'].includes(value)?'green':['Critical','Failed','High'].includes(value)?'red':['Pending','Medium','Unattached','Unassociated'].includes(value)?'amber':'neutral';return <Badge tone={tone}>{value}</Badge>}
+export function Panel({title,subtitle,action,children,className=''}:{title:string;subtitle?:string;action?:ReactNode;children:ReactNode;className?:string}) {return <section className={`panel ${className}`}><div className="panel-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{action}</div>{children}</section>}
+export function Select({label,value,onChange,options}:{label:string;value:string;onChange:(value:string)=>void;options:string[]}) {return <span className="select-wrap"><select aria-label={label} value={value} onChange={e=>onChange(e.target.value)}>{options.map(option=><option key={option}>{option}</option>)}</select><ChevronDown size={14}/></span>}
+export function SearchInput({value,onChange,placeholder='Search resources…'}:{value:string;onChange:(value:string)=>void;placeholder?:string}) {return <label className="search-field"><Search size={16}/><input aria-label={placeholder} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/></label>}
+export function Empty({text='No results match your filters.'}:{text?:string}) {return <div className="empty"><Inbox size={28}/><h3>{text}</h3><p>Try another search or update your filters.</p></div>}
+export function Savings({value}:{value:number}) {return <span className="savings">{money(value)}<span className="muted"> /mo</span></span>}
+export function PageHeading({eyebrow,title,description,actions}:{eyebrow?:string;title:string;description:string;actions?:ReactNode}) {return <div className="page-heading"><div>{eyebrow&&<div className="eyebrow">{eyebrow}</div>}<h1>{title}</h1><p>{description}</p></div><div className="page-actions">{actions}</div></div>}
+export function ResourceIcon({type}:{type:string}){return <span className={`resource-icon ${type==='EC2'?'compute':type==='EBS'?'storage':'network'}`}>{type==='EC2'?'▧':type==='EBS'?'▤':'◎'}</span>}

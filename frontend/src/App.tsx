@@ -1,0 +1,12 @@
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { DemoProvider } from './hooks/useDemo'
+import { Shell } from './components/layout/Shell'
+import { Overview } from './pages/Overview'
+import { ResourceInventory } from './pages/ResourceInventory'
+import { CostAnalytics } from './pages/CostAnalytics'
+import { Recommendations } from './pages/Recommendations'
+import { RemediationCenter } from './pages/RemediationCenter'
+import { AuditHistory } from './pages/AuditHistory'
+import { SystemHealth } from './pages/SystemHealth'
+import { Settings } from './pages/Settings'
+export default function App(){return <BrowserRouter><DemoProvider><Routes><Route element={<Shell/>}><Route index element={<Overview/>}/><Route path="resources" element={<ResourceInventory/>}/><Route path="costs" element={<CostAnalytics/>}/><Route path="recommendations" element={<Recommendations/>}/><Route path="remediation" element={<RemediationCenter/>}/><Route path="audit" element={<AuditHistory/>}/><Route path="health" element={<SystemHealth/>}/><Route path="settings" element={<Settings/>}/><Route path="*" element={<div className="empty"><h1>Page not found</h1><p>Return to your cloud workspace.</p><Link className="button button-primary" to="/">Go to overview</Link></div>}/></Route></Routes></DemoProvider></BrowserRouter>}
